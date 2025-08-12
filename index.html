@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Couch & Carpet Heroes — Чистка ковров и мебели в Mountain View</title>
+  <meta name="description" content="Профессиональная экологичная чистка ковров и мягкой мебели. Mountain View + 15 миль. Бесплатная оценка.">
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container flex between center">
+    <a class="logo" href="#"><img src="assets/logo.svg" alt="Couch & Carpet Heroes" /></a>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#gallery">До/после</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#coverage">Зона</a>
+      <a href="#contact" class="btn btn--outline">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container grid-2">
+      <div>
+        <h1 id="hero_title">Чистка ковров и мебели</h1>
+        <p id="hero_subtitle">Экологично, безопасно, как для дома — так и для бизнеса</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn--primary">Заказать услугу</a>
+          <span class="hero_trust" id="hero_badges">Лицензия · Страховка · 5★ рейтинг</span>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="assets/hero.jpg" alt="Процесс чистки" />
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits" id="benefits">
+    <div class="container grid-4" id="benefits_list"></div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Услуги и цены от</h2>
+      <div class="cards" id="services_list"></div>
+      <div class="note">Точные цены зависят от площади/состояния. Бесплатная оценка по фото.</div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="container">
+      <h2>Как мы работаем</h2>
+      <ol class="steps" id="process_steps"></ol>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2>До и после</h2>
+      <div class="grid-3" id="gallery_grid"></div>
+    </div>
+  </section>
+
+  <section class="video" id="video">
+    <div class="container">
+      <h2>Как мы очищаем ковёр</h2>
+      <div class="video-wrap">
+        <video controls poster="assets/video-poster.jpg" id="demo_video">
+          <source id="video_src" src="" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <h2>Отзывы клиентов</h2>
+      <div class="cards" id="reviews_list"></div>
+    </div>
+  </section>
+
+  <section class="coverage" id="coverage">
+    <div class="container">
+      <h2>Зона покрытия</h2>
+      <p id="coverage_desc">Mountain View и ~15 миль вокруг (Palo Alto, Sunnyvale, Los Altos, Cupertino, Santa Clara…)</p>
+      <div class="tags" id="coverage_tags"></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2>Частые вопросы</h2>
+      <div class="accordion" id="faq_list"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container grid-2">
+      <div>
+        <h2>Связаться</h2>
+        <p>Ответим в тот же день. Можно прикрепить фото загрязнения.</p>
+        <ul class="contact-list" id="contact_info">
+          <li><strong>Телефон:</strong> <a href="tel:+1-650-000-0000">+1 (650) 000‑0000</a></li>
+          <li><strong>Email:</strong> <a href="mailto:hello@cc-heroes.com">hello@cc-heroes.com</a></li>
+        </ul>
+      </div>
+      <form name="order" method="POST" data-netlify="true" enctype="multipart/form-data" class="card">
+        <input type="hidden" name="form-name" value="order">
+        <label>Имя<input name="name" required></label>
+        <label>Телефон<input name="phone" required></label>
+        <label>Email<input type="email" name="email"></label>
+        <label>Адрес (город/район)<input name="address"></label>
+        <label>Комментарий<textarea name="message" rows="5" placeholder="Ковер/диван, площадь, материал…"></textarea></label>
+        <label>Фото (необязательно)<input type="file" name="photo"></label>
+        <button class="btn btn--primary" type="submit">Отправить</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container between center">
+    <small>© <span id="year"></span> Couch & Carpet Heroes. All rights reserved.</small>
+    <a href="/admin" class="admin-link">Admin</a>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

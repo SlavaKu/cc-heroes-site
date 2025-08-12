@@ -1,0 +1,116 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets"
+public_folder: "/assets"
+
+collections:
+  - name: "home"
+    label: "Главная"
+    files:
+      - file: "content/home.json"
+        label: "Главная"
+        name: "home"
+        format: "json"
+        fields:
+          - {label: "Hero Title", name: "hero_title", widget: "string"}
+          - {label: "Hero Subtitle", name: "hero_subtitle", widget: "string"}
+          - {label: "Hero Badges", name: "hero_badges", widget: "string", required: false}
+          - label: "Преимущества"
+            name: "benefits"
+            widget: "list"
+            fields:
+              - {label: "Заголовок", name: "title", widget: "string"}
+              - {label: "Текст", name: "text", widget: "text"}
+          - label: "Шаги процесса"
+            name: "process_steps"
+            widget: "list"
+            fields:
+              - {label: "Заголовок", name: "title", widget: "string"}
+              - {label: "Текст", name: "text", widget: "text"}
+          - label: "Видео"
+            name: "video"
+            widget: "object"
+            fields:
+              - {label: "MP4 URL", name: "src", widget: "string", required: false}
+
+  - name: "services"
+    label: "Услуги"
+    label_singular: "Услуга"
+    folder: "content"
+    create: false
+    delete: false
+    files:
+      - file: "content/services.json"
+        label: "Список услуг"
+        name: "services"
+        format: "json"
+        fields:
+          - label: "Услуги"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label:"Название", name:"title", widget:"string"}
+              - {label:"Цена от ($)", name:"price", widget:"number", value_type:"int"}
+              - {label:"Кратко", name:"summary", widget:"text", required:false}
+
+  - name: "gallery"
+    label: "Галерея до/после"
+    files:
+      - file: "content/gallery.json"
+        label: "Галерея"
+        name: "gallery"
+        format: "json"
+        fields:
+          - label: "Элементы"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label:"After Image", name:"after", widget:"image"}
+              - {label:"Подпись", name:"caption", widget:"string", required:false}
+
+  - name: "reviews"
+    label: "Отзывы"
+    files:
+      - file: "content/reviews.json"
+        label: "Отзывы"
+        name: "reviews"
+        format: "json"
+        fields:
+          - label: "Список отзывов"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label:"Автор", name:"author", widget:"string"}
+              - {label:"Звёзды (1–5)", name:"stars", widget:"number", value_type:"int", min:1, max:5}
+              - {label:"Текст", name:"text", widget:"text"}
+
+  - name: "coverage"
+    label: "Зона покрытия"
+    files:
+      - file: "content/coverage.json"
+        label: "Покрытие"
+        name: "coverage"
+        format: "json"
+        fields:
+          - {label:"Описание", name:"description", widget:"text"}
+          - label: "Населённые пункты"
+            name: "areas"
+            widget: "list"
+            field: {label:"Город", name:"city", widget:"string"}
+
+  - name: "faq"
+    label: "FAQ"
+    files:
+      - file: "content/faq.json"
+        label: "Вопросы и ответы"
+        name: "faq"
+        format: "json"
+        fields:
+          - label: "Пункты"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label:"Вопрос", name:"q", widget:"string"}
+              - {label:"Ответ", name:"a", widget:"text"}

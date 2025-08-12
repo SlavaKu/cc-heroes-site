@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "after": "assets/hero.jpg",
+      "caption": "Ковер после сложного пятна"
+    },
+    {
+      "after": "assets/hero.jpg",
+      "caption": "Диван после общей чистки"
+    },
+    {
+      "after": "assets/hero.jpg",
+      "caption": "Ковролин — освежение"
+    }
+  ]
+}

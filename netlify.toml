@@ -1,0 +1,13 @@
+[build]
+  publish = "/"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 200
